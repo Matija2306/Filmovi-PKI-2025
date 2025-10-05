@@ -1,0 +1,203 @@
+/* ========== RESET & BASE STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+h1{
+  text-align: center;
+  font-size: 70px;
+}
+
+img {
+  max-width: 200px;
+  display: block;
+}
+
+/* ========== CONTAINER (OPTIONAL) ========== */
+.container {
+  width: 100%;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  line-height: 1.6;
+  color: #fff;
+  background: linear-gradient(to bottom, #111 0%, #111 60%, #e50914 100%);
+  min-height: 100vh;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+
+/* ========== MOVIES SECTION ========== */
+.movies-section {
+  padding: 60px 40px;
+  text-align: center;
+  background-color: transparent;
+}
+
+.movies-section h2 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+.movies {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.movie-card {
+  background-color: #333;
+  border-radius: 8px;
+  overflow: hidden;
+  width: 200px;
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.movie-card:hover {
+  transform: scale(1.05);
+  cursor: pointer;
+}
+
+.movie-card img {
+  width: 100%;
+  height: 300px; /* Set a fixed height */
+  object-fit: cover; /* Crop image to fit container */
+}
+
+.movie-card h3 {
+  padding: 10px;
+  font-size: 16px;
+  height: 60px; /* Optional: ensures consistent title area height */
+  overflow: hidden; /* Prevent text overflow */
+}
+
+
+/* ========== ABOUT SECTION ========== */
+.about-section {
+  padding: 60px 40px;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  background-color: transparent;
+}
+
+.about-section h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.about-section p {
+  font-size: 16px;
+  color: #ccc;
+}
+
+/* ========== REVIEWS SECTION ========== */
+.reviews-section {
+  padding: 60px 40px;
+  text-align: center;
+  background-color: transparent;
+}
+
+.reviews-section h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+}
+
+.reviews-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 30px;
+}
+
+.review-card {
+  background-color: #333;
+  padding: 20px;
+  border-radius: 8px;
+  width: 280px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.review-card:hover {
+  transform: translateY(-5px);
+}
+
+.avatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 15px;
+}
+
+.review-card h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.stars {
+  color: #f5c518;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.review-card p {
+  font-size: 15px;
+  color: #ccc;
+}
+
+/* ========== BOOK SECTION (REUSABLE) ========== */
+.book-section {
+  text-align: center;
+  padding: 60px 40px;
+  color: #fff;
+  background-color: transparent;
+}
+
+.book-section h2 {
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.book-section p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.book-section .btn {
+  background-color: #fff;
+  color: #e50914;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.book-section .btn:hover {
+  background-color: #f3f3f3;
+}
+
+
+.btn {
+  background-color: #e50914;
+  color: #fff;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #b00710;
+}
+

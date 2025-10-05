@@ -1,0 +1,229 @@
+.container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+.gradient-overlay {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, #111 0%, #111 60%, #e50914 100%);
+  pointer-events: none; 
+  z-index: -1; 
+}
+
+/* Decorative background shapes */
+.big-circle {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background: linear-gradient(to bottom, #bc4747, #aa2424);
+  border-radius: 50%;
+  top: -100px;
+  left: -100px;
+  z-index: 0;
+}
+
+.square {
+  position: absolute;
+  bottom: 50px;
+  right: 50px;
+  width: 100px;
+  z-index: 0;
+  opacity: 0.2;
+}
+
+/* Main form container */
+.form {
+  z-index: 1;
+  background: #fff;
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  border-radius: 20px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Contact Info Section */
+.contact-info {
+  padding: 40px;
+  background: #aa2424;
+  color: #fff;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.contact-info .title {
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.contact-info .text {
+  margin: 1rem 0;
+  font-size: 1rem;
+}
+
+.information {
+  display: flex;
+  align-items: center;
+  margin: 1rem 0;
+}
+
+.information .icon {
+  width: 28px;
+  margin-right: 15px;
+}
+
+.social-media {
+  margin-top: 2rem;
+}
+
+.social-media p {
+  margin-bottom: 0.5rem;
+}
+
+.social-icons a {
+  color: #fff;
+  font-size: 1.2rem;
+  margin-right: 15px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+}
+
+/* Contact Form Section */
+.contact-form {
+  position: relative;
+  padding: 40px;
+  background: #fff;
+  flex: 1;
+}
+
+.contact-form .title {
+  color: #aa2424;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+/* Floating input styles */
+.input-container {
+  position: relative;
+  margin-bottom: 30px;
+}
+
+.input-container input,
+.input-container textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #aa2424;
+  border-radius: 8px;
+  outline: none;
+  font-size: 1rem;
+  resize: none;
+  background: transparent;
+  transition: border 0.3s;
+  color: #333;
+}
+
+.input-container label {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  color: #888;
+  pointer-events: none;
+  transition: 0.3s;
+}
+
+.input-container span {
+  position: absolute;
+  top: 12px;
+  left: 15px;
+  color: #8e24aa;
+  font-size: 0.9rem;
+  opacity: 0;
+  transition: 0.3s;
+}
+
+.input-container input:focus + label,
+.input-container textarea:focus + label,
+.input-container input:not(:placeholder-shown) + label,
+.input-container textarea:not(:placeholder-shown) + label {
+  top: -10px;
+  left: 10px;
+  font-size: 0.75rem;
+  color: #aa2424;
+  background: #fff;
+  padding: 0 5px;
+}
+
+/* Submit button */
+button {
+  display: inline-block;
+  background: #aa2424;
+  color: #fff;
+  border: none;
+  padding: 12px 30px;
+  font-size: 1rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background: #9a1b1b;
+}
+
+/* Decorative circles */
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: #f3e5f5;
+  z-index: 0;
+}
+
+.circle.one {
+  width: 100px;
+  height: 100px;
+  top: -40px;
+  right: 50px;
+}
+
+.circle.two {
+  width: 150px;
+  height: 150px;
+  bottom: -60px;
+  left: -60px;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .form {
+    flex-direction: column;
+  }
+
+  .contact-info,
+  .contact-form {
+    width: 100%;
+    padding: 30px;
+  }
+
+  .circle.one,
+  .circle.two,
+  .square,
+  .big-circle {
+    display: none;
+  }
+}

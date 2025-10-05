@@ -1,0 +1,59 @@
+.cine-verse-container {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 20px 30px;
+  background: rgba(17, 17, 17, 0.85); /* tamna prozirna pozadina */
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  color: #eee;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+}
+.gradient-overlay {
+  position: fixed; 
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, #111 0%, #111 60%, #e50914 100%);
+  pointer-events: none; 
+  z-index: -1; 
+}
+
+
+.cine-verse-container h1 {
+  color: #e50914;
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  text-align: center;
+  font-weight: 700;
+  text-shadow: 0 0 10px rgba(229,9,20,0.7);
+}
+
+.cine-verse-container p {
+  font-size: 1.1rem;
+  margin-bottom: 1.2rem;
+  text-align: justify;
+}
+
+.cine-verse-container strong {
+  color: #e50914;
+  font-weight: 600;
+  text-shadow: 0 0 4px rgba(229,9,20,0.5);
+}
+
+/* Responsive padding for smaller screens */
+@media (max-width: 600px) {
+  .cine-verse-container {
+    padding: 15px 20px;
+    margin: 20px 10px;
+  }
+
+  .cine-verse-container h1 {
+    font-size: 2rem;
+  }
+
+  .cine-verse-container p {
+    font-size: 1rem;
+  }
+}

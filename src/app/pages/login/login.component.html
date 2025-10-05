@@ -1,0 +1,27 @@
+<div class="container">
+  <div class="content">
+    <h1>Hello, Friend</h1>
+    <p>Please enter your details.</p>
+    
+    <form (ngSubmit)="onSubmit()">
+      <div class="input__group">
+        <label for="email">E-mail</label>
+        <input type="email" [(ngModel)]="email" name="email" required />
+      </div>
+      <div class="input__group">
+        <label for="password">Password</label>
+        <input type="password" [(ngModel)]="password" name="password" required />
+      </div>
+      <div class="actions">
+        <div>
+          <input type="checkbox" />
+          <span>Remember me</span>
+        </div>
+        <div>
+          <a [routerLink]="'/register'">Register</a>
+        </div>
+      </div>
+      <button type="submit">Log In</button>
+    </form>
+  </div>
+</div>

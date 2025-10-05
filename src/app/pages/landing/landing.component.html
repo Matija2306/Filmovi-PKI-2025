@@ -1,0 +1,59 @@
+<div class="container" >
+    <h1>Cine Verse</h1>
+    <section id="movies" class="movies-section">
+        <h2>Our Top Three</h2>
+        <div class="movies">
+        <div class="movie-card" [routerLink]="'/login'">
+            <img src="../../../assets/Movies/Oppenheimer.jpg" alt="alMovie 1">
+            <h3>Oppenheimer</h3>
+        </div>
+        <div class="movie-card" [routerLink]="'/login'">
+            <img src="../../../assets/Movies/Fight Club.jpg" alt="Movie 2">
+            <h3>Fight Club</h3>
+        </div>
+        <div class="movie-card" [routerLink]="'/login'">
+            <img src="../../../assets/Movies/Casablanca.jpg" alt="Movie 3">
+            <h3>Casablanca</h3>
+        </div>
+        </div>
+    </section>
+    <section id="about" class="about-section">
+    <h2>About CineVerse</h2>
+    <p>
+      CineVerse is the definitive destination for true cinema lovers. Featuring cutting-edge sound and visual technology, we don’t just show movies — we bring stories to life like nowhere else. Experience unparalleled immersion in every frame, all from the comfort of our plush seating. Indulge in gourmet snacks and savor a premium movie-going experience designed to exceed every expectation. At CineVerse, the future of cinema is here — and it’s waiting for you.
+    </p>
+  </section>
+  
+  <section id="reviews" class="reviews-section">
+  <h2>What Our Guests Are Saying</h2>
+  <div class="reviews-container">
+    <div class="review-card">
+      <img src="../../../assets/NotableUsers/u1.jpg" alt="User 1" class="avatar">
+      <h3>Jane Doe</h3>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>"Absolutely stunning visuals and sound. Best movie experience I've ever had!"</p>
+    </div>
+    <div class="review-card">
+      <img src="../../../assets/NotableUsers/u3.jpg" alt="User 2" class="avatar">
+      <h3>Michael Lee</h3>
+      <div class="stars">⭐⭐⭐⭐</div>
+      <p>"Comfortable seats, friendly staff, and top-notch screens. Highly recommended!"</p>
+    </div>
+    <div class="review-card">
+      <img src="../../../assets/NotableUsers/u2.jpg" alt="User 3" class="avatar">
+      <h3>Sarah Kim</h3>
+      <div class="stars">⭐⭐⭐⭐⭐</div>
+      <p>"Loved the Dolby Atmos sound system. You really feel part of the action!"</p>
+    </div>
+  </div>
+</section>
+
+
+  <section id="book" class="book-section">
+    <h2>Ready to Watch?</h2>
+    <p>Reserve your seat now and skip the line.</p>
+    <button class="btn" (click)="buttonClicked()">Login</button>
+  </section>
+
+  
+</div>

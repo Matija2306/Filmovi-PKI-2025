@@ -1,0 +1,132 @@
+.container {
+  height: 100vh; /* Fill full viewport height */
+  width: 100vw;  /* Full width */
+  background-image: url("https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D");
+  background-position: center center;
+  background-size: cover;
+  background-repeat: no-repeat;  
+  display: grid;
+  position: relative;
+  overflow: auto;
+  isolation: isolate;
+  border-radius: 0px; 
+  padding: 0px;
+}
+
+.container::before {
+  position: absolute;
+  content: "";
+  top: 0;
+  height: 100%;
+  width: 100%;
+  grid-column: 1/2;
+  backdrop-filter: blur(5px);
+  background-color: rgba(255, 255, 255, 0.05);
+  z-index: -1;
+}
+
+.content {
+  min-height: 100vh;
+  width: 100%;
+  max-width: 450px;
+  margin-inline: auto;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.content h1 {
+  margin-bottom: 1rem;
+  font-size: 2.75rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-align: center;
+}
+
+.content p {
+  margin-bottom: 2rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #ffffff;
+  text-align: center;
+}
+
+.content form {
+  display: grid;
+  gap: 2rem;
+}
+
+.input__group {
+  display: grid;
+  gap: 5px;
+}
+
+.input__group label {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.input__group input {
+  padding: 0.75rem 0;
+  outline: none;
+  border: none;
+  font-size: 1rem;
+  color: #ffffff;
+  background-color: transparent;
+  border-bottom: 1px solid #ffffff;
+}
+
+.input__group input::placeholder {
+  font-size: 1rem;
+  color: #ffffff;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.actions > div span {
+  color: #ffffff;
+}
+
+.content button {
+  margin-bottom: 2rem;
+  padding: 1rem;
+  outline: none;
+  border: none;
+  font-size: 1rem;
+  color: #ffffff;
+  background-color: #e50914;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.content button:hover {
+  color:  #ffffff;
+  background-color: #fc1824;
+}
+
+@media (width > 768px) {
+  .container {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, calc(var(--max-width) / 2))
+      minmax(0, calc(var(--max-width) / 2))
+      minmax(0, 1fr);
+  }
+
+  .container::before {
+    grid-column: 3/5;
+    border-left: 1px solid #ffffff;
+  }
+
+  .content {
+    grid-column: 3/4;
+  }
+}

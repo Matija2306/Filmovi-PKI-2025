@@ -1,0 +1,104 @@
+<div class="container">
+  <div class="gradient-overlay"></div>
+
+  <div class="slideshow-container">
+    <div
+      class="mySlides fade"
+      *ngFor="let slide of slides; let i = index"
+      [ngClass]="{ 'active-slide': i === slideIndex }"
+    >
+      <img [src]="slide.image" style="width:100%" />
+    </div>
+
+    <a class="prev" (click)="nextSlide(-1)">&#10094;</a>
+    <a class="next" (click)="nextSlide(1)">&#10095;</a>
+  </div>
+
+  <br />
+
+  <div style="text-align:center">
+    <span
+      class="dot"
+      *ngFor="let slide of slides; let i = index"
+      [ngClass]="{ active: i === slideIndex }"
+      (click)="setSlide(i)"
+    ></span>
+  </div>
+
+ <section id="sort-section" class="sort-section">
+  <label>
+    Search by:
+    <select [(ngModel)]="sortField" (change)="onSortFieldChange()">
+      <option value="" disabled selected>Select field</option>
+      <option value="name">Name</option>
+      <option value="genre">Genre</option>
+      <option value="duration">Duration</option>
+      <option value="price">Price</option>
+    </select>
+  </label>
+
+  <ng-container *ngIf="sortField">
+    <!-- Text input for name/genre -->
+    <input
+      *ngIf="isTextField(sortField)"
+      type="text"
+      [placeholder]="'Filter by ' + sortField"
+      [(ngModel)]="filterValue"
+      [attr.list]="sortField + '-options'"
+      (input)="applyFilter()"
+    />
+    <datalist [id]="sortField + '-options'">
+      <option *ngFor="let option of filteredOptions" [value]="option"></option>
+    </datalist>
+
+    <!-- Dropdown for duration/price -->
+    <select
+      *ngIf="!isTextField(sortField)"
+      [(ngModel)]="filterValue"
+      (change)="applyFilter()"
+    >
+      <option value="" disabled selected>Select {{ sortField }}</option>
+      <option *ngFor="let val of filteredOptions" [value]="val">{{ val }}</option>
+    </select>
+  </ng-container>
+</section>
+
+
+  <section id="movies" class="movies-section">
+    <h2>All That We Currently Have</h2>
+    <div class="movies">
+      <div class="movie-card" *ngFor="let movie of movies; let i = index; trackBy: trackByMovie" (click)="openPopup(movie)">
+        <img
+          [src]="'assets/Movies/' + getImageFileName(movie.name)"
+          [alt]="movie.name"
+        />
+        <h3>{{ movie.name }}</h3>
+        <p class="description">{{ movie.description }}</p>
+        <p>{{ movie.genre }}</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop" *ngIf="showPopup" (click)="closePopup()"></div>
+
+<div class="modal" *ngIf="showPopup">
+  <div class="modal-content">
+    <h2>{{ selectedMovie?.name }}</h2>
+    <p><strong>Genre:</strong> {{ selectedMovie?.genre }}</p>
+    <p><strong>Description:</strong> {{ selectedMovie?.description }}</p>
+    <p><strong>Duration:</strong> {{ selectedMovie?.duration }} mins</p>
+    <p><strong>Price:</strong> ${{ selectedMovie?.price }}</p>
+    <p><strong>Status:</strong> {{ selectedMovie?.status }}</p>
+    <p><strong>Show Times:</strong></p>
+    <ul>
+      <li *ngFor="let time of selectedMovie?.show_times">
+        {{ time | date: 'short' }}
+      </li>
+    </ul>
+    <div class="modal-buttons">
+    <button (click)="reserve()" class="resbut">Reserve</button>
+    <button (click)="closePopup()"class="clsbut">Close</button>
+    </div>
+  </div>
+</div>
